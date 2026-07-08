@@ -1,0 +1,207 @@
+@import "tailwindcss";
+
+@keyframes float1 {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes float2 {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(15px);
+  }
+}
+
+@keyframes float3 {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.float-1 {
+  animation: float1 6s ease-in-out infinite;
+}
+
+.float-2 {
+  animation: float2 8s ease-in-out infinite;
+}
+
+.float-3 {
+  animation: float3 10s ease-in-out infinite;
+}
+
+.animate-soft {
+  opacity: 0;
+  transform: translateY(0);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.animate-visible {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+.animate-fade-up {
+  transform: translateY(40px);
+}
+
+.animate-fade-up-sm {
+  transform: translateY(30px);
+}
+
+.animate-scale-fade {
+  opacity: 0;
+  transform: scale(2);
+}
+
+.animate-scale-fade.animate-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.animate-split-left {
+  opacity: 0;
+  transform: translateX(-40px);
+}
+
+.animate-split-right {
+  opacity: 0;
+  transform: translateX(40px);
+}
+
+.animate-split-left.animate-visible,
+.animate-split-right.animate-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-soft,
+  .animate-fade-up,
+  .animate-fade-up-sm,
+  .animate-scale-fade,
+  .animate-split-left,
+  .animate-split-right {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+
+@keyframes pulseDot {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: .5;
+    transform: scale(1.3);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.pulse-dot {
+  animation: pulseDot 1.5s infinite;
+}
+
+html,
+body {
+  overflow-x: hidden;
+}
+
+.navbar {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+
+  background: transparent;
+  border-radius: 0;
+  border: 1px solid transparent;
+  box-shadow: none;
+
+transition: all 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+
+.navbar-transparent {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.navbar-scrolled {
+  width: calc(100% - 48px); /* mengecil kiri kanan */
+  max-width: 1200px;
+  margin: 12px auto 0;
+  
+  background: rgba(15, 23, 42, 0.88); /* dark */
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 24px 64px rgba(0,0,0,0.25);
+  border-radius: 2rem;
+  overflow: hidden;
+}
+
+
+.hero-gradient {
+  background:
+    radial-gradient(circle at top right,
+      rgba(56, 189, 248, .15),
+      transparent 40%),
+    radial-gradient(circle at bottom left,
+      rgba(45, 212, 191, .12),
+      transparent 40%),
+    #0f172a;
+}
+.gradient-text {
+  background: linear-gradient(to right, #38bdf8, #2dd4bf);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.grid-overlay {
+  background-image:
+    linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+
+  background-size: 40px 40px;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 20s linear infinite;
+}
+
+.parallax-layer {
+  will-change: transform;
+  transition: transform 0.15s linear;
+}
